@@ -1,0 +1,77 @@
+# ─────────────────────────────────────────────────────────────
+# Florence-2 + Grounding DINO + SAM2 Ensemble Pipeline
+# requirements.txt — Updated for Python 3.11, Windows, CUDA 11.8
+#
+# DO NOT run pip install -r requirements.txt directly.
+# PyTorch and SAM2/CLIP must be installed separately first.
+# Follow the INSTALL ORDER below exactly.
+# ─────────────────────────────────────────────────────────────
+
+# ── STEP 1: Install PyTorch FIRST (run this manually) ────────
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+
+# ── STEP 2: Install SAM2 from source (run this manually) ─────
+# cd sam2 && pip install -e . && cd ..
+
+# ── STEP 3: Install CLIP from source (run this manually) ─────
+# pip install git+https://github.com/openai/CLIP.git
+
+# ── STEP 4: Install everything below ─────────────────────────
+# pip install -r requirements.txt
+
+# ── HuggingFace ecosystem ─────────────────────────────────────
+transformers==4.49.0
+huggingface-hub>=0.24.0
+accelerate>=0.34.0
+safetensors>=0.4.0
+tokenizers>=0.21.0,<0.22.0
+
+# ── Florence-2 dependencies ───────────────────────────────────
+timm==1.0.9
+einops>=0.6.0
+
+# ── CLIP dependency ───────────────────────────────────────────
+ftfy>=6.0.0
+regex>=2023.0.0
+
+# ── Image processing ──────────────────────────────────────────
+Pillow>=10.0.0
+opencv-python>=4.8.0
+numpy>=1.24.0
+scipy>=1.10.0
+
+# ── Visualization ─────────────────────────────────────────────
+matplotlib>=3.7.0
+
+# ── Data handling ─────────────────────────────────────────────
+pandas>=2.0.0
+
+# ── Progress + utilities ──────────────────────────────────────
+tqdm>=4.65.0
+PyYAML>=6.0
+
+# ─────────────────────────────────────────────────────────────
+# FULL INSTALL — copy and run these commands in order:
+#
+# 1. Create and activate venv:
+#    py -m venv .venv
+#    .venv\Scripts\activate
+#
+# 2. Upgrade pip:
+#    pip install --upgrade pip
+#
+# 3. PyTorch with CUDA 11.8:
+#    pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+#
+# 4. SAM2 from local clone:
+#    cd sam2
+#    pip install -e .
+#    cd ..
+#
+# 5. CLIP:
+#    pip install git+https://github.com/openai/CLIP.git
+#
+# 6. Everything else:
+#    pip install -r requirements.txt
+#
+# ─────────────────────────────────────────────────────────────
